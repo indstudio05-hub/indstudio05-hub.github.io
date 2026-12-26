@@ -1,0 +1,174 @@
+/* Home: one scene for the puzzle, one per game. */
+
+/* ---------- Opening: a board you can play ---------- */
+
+.stage {
+  --ink: #f4f1ff;
+  --paper: #120f26;
+  --sky-top: #26214a;
+  --sky-mid: #16132e;
+  --sky-low: #0b0a1a;
+  --sky-glow: #4b3a9e;
+  --accent: #ffd75a;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--head-h) + 0.5rem) var(--edge) 1.5rem;
+  color: var(--ink);
+  background:
+    linear-gradient(transparent 82%, #120f26),
+    radial-gradient(ellipse 75% 50% at 68% 58%, var(--sky-glow), transparent 70%),
+    linear-gradient(var(--sky-top), var(--sky-mid) 55%, var(--sky-low));
+}
+.stage a { color: var(--accent); }
+.pitch h1 { font-size: clamp(2.125rem, 0.5rem + 6.6vw, 4.5rem); line-height: 1; letter-spacing: -0.035em; }
+.pitch p { margin-top: 0.75rem; font-size: 1rem; line-height: 1.5; }
+.pitch p a { display: inline-block; padding-block: 0.1rem; }
+
+.puzzle { container-type: inline-size; text-align: center; align-self: center; }
+.under { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 1.25rem; min-height: 4.25rem; padding-top: 0.75rem; }
+.under .line { max-width: none; font-size: 1rem; }
+.restart { min-height: 2.75rem; padding: 0 0.5rem; border: 0; background: none; color: var(--accent); font: inherit; font-size: 1rem; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.restart:active { translate: 0 2px; }
+.html-only { display: none; }
+.win { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; width: 100%; animation: rise 0.35s ease-out; }
+.win strong { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; }
+.win .button { --button-bg: #ffd75a; --button-ink: #1d1b26; --button-edge: #b58c14; }
+.under:has(.win:not([hidden])) > :not(.win) { display: none; }
+html:not(.js) .under .line { display: none; }
+html:not(.js) .html-only { display: block; }
+@keyframes rise { from { opacity: 0; translate: 0 0.75rem; } }
+
+@media (min-width: 900px) {
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; align-content: center; grid-template-rows: auto; gap: clamp(2rem, 4vw, 5rem); padding-bottom: 3rem; }
+  .pitch h1 { font-size: clamp(3.25rem, 0.5rem + 4.6vw, 6rem); }
+  .pitch p { margin-top: 2rem; font-size: 1.125rem; }
+  .board { --w: min(17.2cqw, 9rem, 14svh); }
+  .under .line { font-size: 1.125rem; }
+}
+
+/* ---------- Gleam Sort: the name, and three boards fanned out ---------- */
+
+.gleam {
+  --ink: #f4f1ff;
+  --paper: #120f26;
+  --accent: #ffd75a;
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3rem, 8vw, 7rem) clamp(4rem, 8vw, 7rem);
+  color: var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+.gleam h2, .lamp h2, .skyline h2 { font-size: clamp(3.5rem, 1rem + 10vw, 9rem); line-height: 0.92; letter-spacing: -0.045em; }
+.gleam h2 { font-size: clamp(3.75rem, 1rem + 11vw, 10rem); }
+.gleam p, .lamp p, .skyline p { margin-top: 1.25rem; }
+.gleam .button { margin-top: 2rem; --button-bg: #ffd75a; --button-ink: #1d1b26; --button-edge: #b58c14; }
+.fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; max-width: 56rem; width: 100%; justify-self: center; }
+.fan img { width: 100%; border-radius: clamp(0.75rem, 2.5vw, 1.75rem); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 2rem 4rem rgb(0 0 0 / 0.55); }
+.fan img:nth-child(1) { rotate: -7deg; translate: 12% 4%; }
+.fan img:nth-child(2) { position: relative; z-index: 1; scale: 1.14; }
+.fan img:nth-child(3) { rotate: 7deg; translate: -12% 4%; }
+@media (min-width: 900px) {
+  .gleam { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+}
+
+/* ---------- Lampington: day turns to night as you scroll ---------- */
+
+/* The two paper colours are the ones the artwork was lit for. */
+.lamp { --ink: #222539; --paper: #f6f3ec; color: var(--ink); background: var(--paper); transition: background-color 0.35s, color 0.35s; }
+.lamp.night { --ink: #f4f3f8; --paper: #1d2531; }
+.lamp.night .button { --button-bg: #ffd27a; --button-ink: #222539; --button-edge: #a87a22; }
+.lamp .pin { display: grid; align-content: center; gap: 0.5rem; padding: calc(var(--head-h) + 1rem) 0 1rem; overflow: hidden; }
+.lamp .words { position: relative; z-index: 1; padding-inline: var(--pad); }
+.lamp .button { margin-top: 1.5rem; }
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; min-width: 0; min-height: 0; }
+.stack img { width: 100%; }
+/* The top sixth of the city render is empty, so it may tuck under the words. */
+.lamp .stack { width: min(114%, 46rem, 54svh); margin: -9% 0 0; justify-self: center; }
+
+@media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
+  .lamp .pin { grid-template-columns: minmax(0, 1fr); align-content: center; padding-block: 2rem; }
+  .lamp .pin > * { grid-area: 1 / 1; }
+  .lamp .words { justify-self: start; align-self: center; padding: 0 0 0 var(--edge); width: calc(var(--edge) + 4.6 * var(--title)); }
+  .lamp .words p { max-width: 23rem; }
+  /* The city takes what the name leaves, so the two never collide. */
+  .lamp { --title: clamp(3.25rem, 6vw, 7rem); }
+  .lamp h2 { font-size: var(--title); width: max-content; }
+  .lamp .words p, .skyline .words p, .gleam p { font-size: 1.25rem; line-height: 1.5; }
+  .lamp .stack { width: min(112svh, calc(100vw - var(--edge) - 4.5 * var(--title))); margin: -6% -3% 0 0; justify-self: end; }
+}
+
+/* ---------- Skyline Heirs: the street grows into a skyline ---------- */
+
+/* #bfe1f1 is the top edge of every frame, so the words and the picture share one sky. */
+.skyline { --ink: #103b2c; --paper: #bfe1f1; color: var(--ink); background: linear-gradient(90deg, #bfd1ab 45%, #72b9c0 55%) bottom / 100% 6rem no-repeat, var(--paper); }
+.skyline .pin { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.skyline .words { position: relative; z-index: 1; padding: clamp(3rem, 12svh, 7rem) var(--edge) 1rem; }
+.skyline .words p { max-width: 24rem; }
+.skyline .button { margin-top: 1.5rem; --button-bg: #0b6346; --button-ink: #fff; --button-edge: #063b29; }
+
+/* Upright screens: the middle of the render (x 400 to 1640), so the city isn't tiny. */
+.city-view { flex: none; aspect-ratio: 1240 / 1080; overflow: hidden; width: 100%; }
+.city-view .stack { width: 154.84%; margin-left: -32.26%; }
+@media (max-aspect-ratio: 5/4) and (max-width: 699px) {
+  .skyline h2 { font-size: clamp(4.25rem, 23vw, 8rem); }
+  .skyline .words p { font-size: 1.1875rem; }
+}
+/* Short phones: a smaller name, so the whole city fits under it. */
+@media (max-height: 720px) and (max-width: 699px) {
+  .skyline .words { padding-top: 4.25rem; }
+  .skyline h2 { font-size: clamp(2.75rem, 13vw, 4rem); }
+  .skyline .words p { margin-top: 0.75rem; font-size: 1rem; line-height: 1.45; }
+  .skyline .button { margin-top: 0.75rem; }
+}
+
+/* Wide screens: the whole render, with the words in its clear sky. */
+@media (min-aspect-ratio: 5/4) and (min-width: 700px) {
+  .skyline .pin { display: block; position: relative; aspect-ratio: 16 / 9; min-height: 36rem; }
+  .skyline .words { padding-top: calc(var(--head-h) + 0.5rem); }
+  .skyline h2 { font-size: clamp(3rem, 6.6vw, 7.5rem); }
+  .skyline .words p { margin-top: 0.75rem; max-width: 22rem; }
+  .skyline .button { margin-top: 1rem; }
+  .skyline .city-view { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
+  .skyline .city-view .stack { width: 100%; height: 100%; margin: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .skyline .city-view img { height: 100%; object-fit: cover; object-position: 50% 65%; }
+}
+
+/* A scene holds still while it plays. Without motion or script it shows its finished state. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .js [data-scrub="dusk"] { height: 230vh; height: 230svh; }
+  .js [data-scrub="grow"] { height: 300vh; height: 300svh; }
+  .js [data-scrub] .pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; aspect-ratio: auto; }
+}
+
+/* ---------- Play early: three doors ---------- */
+
+.early { padding-top: clamp(4rem, 9vw, 8rem); }
+.early .intro { padding-inline: var(--edge); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.early h2 { font-size: clamp(2.75rem, 1rem + 6vw, 6rem); max-width: 9em; }
+.early p { margin-top: 1rem; }
+.doors { list-style: none; margin: 0; padding: 0; }
+.doors a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) var(--edge);
+  background: var(--door);
+  color: var(--door-ink);
+  text-decoration: none;
+}
+.doors img { width: clamp(3.25rem, 7vw, 5.5rem); border-radius: 24%; }
+.doors strong { font-size: clamp(1.75rem, 0.75rem + 4vw, 4rem); line-height: 1; letter-spacing: -0.03em; }
+.doors span { font-size: clamp(1.75rem, 1rem + 2vw, 3rem); transition: translate 0.2s; }
+.doors a:hover span { translate: 0.4rem 0; }
+.doors a:hover { filter: brightness(1.08); }
+.doors a:active { filter: brightness(0.94); }
+.doors a:focus-visible { outline: 3px solid currentColor; outline-offset: -8px; }
+
+.home .site-foot { background: var(--paper); }

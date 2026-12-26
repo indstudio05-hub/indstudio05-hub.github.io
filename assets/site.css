@@ -1,0 +1,241 @@
+/* In-D Studio: shared base. home.css and game.css build the worlds on top. */
+@font-face {
+  font-family: Gabarito;
+  src: url("/assets/fonts/gabarito.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6f3ec;
+  --ink: #1d1b26;
+  --accent: #c8432b;
+  --measure: 32rem;
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --edge: max(var(--pad), calc((100% - 1520px) / 2 + var(--pad)));
+  --head-h: 4.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, h1, h2, h3, p, figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(1.0625rem, 1rem + 0.2vw, 1.125rem)/1.6 Gabarito, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem); line-height: 1.02; letter-spacing: -0.03em; }
+h2 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); line-height: 1.02; letter-spacing: -0.028em; }
+h3 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.01em; }
+p { max-width: var(--measure); text-wrap: pretty; }
+
+a { color: color-mix(in srgb, var(--accent) 86%, var(--ink)); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.wrap { padding-inline: var(--edge); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Header: sits on the world under it ---------- */
+
+.site-head {
+  --head-bg: var(--paper);
+  --head-ink: var(--ink);
+  position: absolute;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+  min-height: var(--head-h);
+  padding: 0.5rem var(--edge);
+  color: var(--head-ink);
+}
+.site-head[data-world="night"] { --head-bg: #120f26; --head-ink: #f3f0ff; }
+.site-head[data-world="paper"] { --head-bg: #f6f3ec; --head-ink: #222539; }
+.site-head[data-world="dusk"] { --head-bg: #1d2531; --head-ink: #f1f1f7; }
+.site-head[data-world="sky"] { --head-bg: #bfe1f1; --head-ink: #103b2c; }
+.site-head[data-world="grass"] { --head-bg: #dfe8d2; --head-ink: #103b2c; }
+.site-head[data-world="cream"] { --head-bg: #f6f3ec; --head-ink: #1d1b26; }
+.js .site-head { position: fixed; transition: translate 0.25s ease, background-color 0.25s, color 0.25s; }
+.js .site-head.solid { background: var(--head-bg); box-shadow: 0 1px 0 color-mix(in srgb, var(--head-ink) 14%, transparent); }
+.js .site-head.away:not(:focus-within) { translate: 0 -101%; }
+.site-head a { color: inherit; text-decoration: none; padding-block: 0.5rem; }
+.site-head a:hover, .site-head [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.site-head .brand { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.025em; }
+.site-head nav { display: flex; flex-wrap: wrap; column-gap: clamp(0.85rem, 2.5vw, 2rem); }
+html { scroll-padding-block: var(--head-h) 5.5rem; }
+@media (max-width: 599px) {
+  .site-head { column-gap: 0.5rem; padding-inline: 1rem; font-size: 0.875rem; }
+  .site-head .brand { font-size: 1.0625rem; }
+  .site-head nav { column-gap: 0.625rem; }
+}
+@media (max-width: 379px) { .site-head { font-size: 0.8125rem; padding-inline: 0.75rem; } .site-head .brand { font-size: 1rem; } }
+
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 2.5rem var(--edge) 3rem;
+}
+.site-foot a { color: inherit; display: inline-block; padding-block: 0.5rem; }
+.site-foot a + a { margin-left: 1.25rem; }
+
+/* ---------- Buttons: a solid edge that presses in, like the games' own ---------- */
+
+.button {
+  --button-bg: var(--ink);
+  --button-ink: var(--paper);
+  --button-edge: color-mix(in srgb, var(--button-bg) 60%, #000);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.6rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: var(--button-bg);
+  color: var(--button-ink);
+  box-shadow: 0 4px 0 var(--button-edge), 0 10px 20px -10px rgb(0 0 0 / 0.5);
+  font: 700 1.0625rem/1.2 Gabarito, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: translate 0.08s, box-shadow 0.08s;
+}
+a.button, body a.button { color: var(--button-ink); }
+.button:hover { translate: 0 -1px; box-shadow: 0 5px 0 var(--button-edge), 0 14px 24px -10px rgb(0 0 0 / 0.5); }
+.button:active { translate: 0 3px; box-shadow: 0 1px 0 var(--button-edge); }
+
+/* ---------- Glass tubes and balls, drawn to the game's proportions ---------- */
+
+.board {
+  --n: 5;
+  --w: min(17.2cqw, 8rem, 12.5svh);
+  --gap: calc(var(--w) * 0.2);
+  --d: calc(var(--w) * 0.78);
+  --step: calc(var(--d) * 1.05);
+  --h: calc(var(--w) * 3.55);
+  --glass: 190 205 255;
+  position: relative;
+  width: calc(var(--n) * var(--w) + (var(--n) - 1) * var(--gap));
+  height: calc(var(--h) + var(--w) * 1.02);
+  margin-inline: auto;
+}
+.tube {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--t) * (var(--w) + var(--gap)));
+  width: var(--w);
+  height: calc(var(--h) + var(--w) * 0.95);
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.tube:disabled { cursor: default; }
+.tube::before, .tube::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: var(--h); border-radius: 0 0 99rem 99rem; }
+.tube::before {
+  border: 2px solid rgb(var(--glass) / 0.5);
+  border-top: 0;
+  background:
+    linear-gradient(90deg, rgb(var(--glass) / 0.18), rgb(var(--glass) / 0.05) 50%, rgb(var(--glass) / 0.15)),
+    rgb(8 6 22 / 0.28);
+  transition: background-color 0.15s, box-shadow 0.3s;
+}
+@media (hover: hover) {
+  .tube:not(:disabled):hover::before { background-color: rgb(120 110 220 / 0.3); }
+}
+.tube::after {
+  z-index: 2;
+  left: -3px;
+  right: -3px;
+  bottom: 0;
+  height: calc(var(--h) + 3px);
+  border-radius: 5px 5px 99rem 99rem;
+  background:
+    linear-gradient(rgb(var(--glass) / 0.45) 0 0) 0 0 / 100% calc(var(--w) * 0.11) no-repeat,
+    linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / 0.3) 20%, rgb(255 255 255 / 0.04)) 18% 30% / 7% 68% no-repeat;
+  pointer-events: none;
+}
+.tube:focus-visible { outline: 0; }
+.tube:focus-visible::before { outline: 3px solid #ffd75a; outline-offset: 6px; }
+.tube[aria-pressed="true"]::before { box-shadow: 0 0 1.5rem rgb(255 255 255 / 0.28); }
+.tube.done::before { box-shadow: 0 0 1.75rem var(--c), inset 0 0 1rem color-mix(in srgb, var(--c) 45%, transparent); border-color: var(--c); }
+.lid {
+  position: absolute;
+  z-index: 4;
+  left: -3px;
+  right: -3px;
+  bottom: calc(var(--h) - 3px);
+  height: calc(var(--w) * 0.2);
+  border-radius: 38%/ 40%;
+  background: linear-gradient(rgb(255 255 255 / 0.45), transparent 45%), linear-gradient(var(--c) 66%, color-mix(in srgb, var(--c) 60%, #000) 0);
+  display: none;
+}
+.done .lid { display: block; animation: lid 0.43s 0.13s backwards; }
+@keyframes lid {
+  0% { opacity: 0; translate: 0 calc(var(--w) * -0.9); animation-timing-function: ease-in; }
+  46% { opacity: 1; translate: 0 0; }
+  72% { translate: 0 calc(var(--w) * -0.09); }
+  100% { translate: 0 0; }
+}
+.ball {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--t) * (var(--w) + var(--gap)) + (var(--w) - var(--d)) / 2);
+  bottom: calc((var(--w) - var(--d)) / 2 + var(--k) * var(--step));
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 17% 10% at 32% 27%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 100%),
+    radial-gradient(circle at 68% 76%, rgb(255 255 255 / 0.26), transparent 28%),
+    radial-gradient(circle at 33% 30%, color-mix(in srgb, var(--c), #fff 70%), color-mix(in srgb, var(--c), #fff 22%) 20%, var(--c) 46%, color-mix(in srgb, var(--c), #000 48%) 78%);
+  box-shadow: 0 calc(var(--d) * 0.08) calc(var(--d) * 0.2) rgb(0 0 0 / 0.45);
+  pointer-events: none;
+  transition: transform 0.18s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+/* Lifted: the top of the run hovers 0.65 of a step above the rim. */
+.ball.up { z-index: 3; transform: translateY(calc(-1 * (var(--h) - var(--w) / 2 - (var(--len) - 1) * var(--step) + 0.65 * var(--step)))); }
+
+/* ---------- Between pages: each game's artwork travels with you ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.vt-gleam { view-transition-name: art-gleam; }
+.vt-lampington { view-transition-name: art-lampington; }
+.vt-skyline { view-transition-name: art-skyline; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Not found ---------- */
+
+.lost { min-height: calc(100svh - 9rem); padding-block: calc(var(--head-h) + clamp(3rem, 12vh, 8rem)) 4rem; }
+.lost h1 { max-width: 11em; font-size: clamp(3rem, 1rem + 8vw, 7.5rem); }
+.lost p { margin-top: 1.5rem; }
+.lost .button { margin-top: 2rem; }
+
+/* ---------- Privacy policy ---------- */
+
+.policy { padding-block: calc(var(--head-h) + clamp(2rem, 6vw, 4.5rem)) 2rem; max-width: calc(46rem + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.policy h1 { font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem); }
+.policy h2 { font-size: 1.5rem; margin-top: 2.75rem; }
+.policy p, .policy ul { max-width: 38rem; margin-block: 0.9rem 0; }
+.policy ul { padding-left: 1.25rem; }
+.policy li + li { margin-top: 0.5rem; }
+.policy a { overflow-wrap: anywhere; }
+.policy .muted { color: color-mix(in srgb, var(--ink) 72%, var(--paper)); }

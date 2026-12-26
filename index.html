@@ -1,28 +1,98 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>In-D Studio</title>
-<style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #14121f; color: #e9e6f5; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 48px 16px; }
-  h1 { font-size: 32px; margin: 0 0 8px; }
-  a { color: #27d3e0; }
-  .game { display: flex; gap: 16px; align-items: center; margin-top: 32px; }
-  .game img { width: 72px; height: 72px; border-radius: 22%; }
-</style>
+<title>In-D Studio: small, calm games for Android</title>
+<meta name="description" content="In-D Studio makes small, calm games for Android: Gleam Sort, Lampington and Skyline Heirs. Join a closed test and play early.">
+<link rel="canonical" href="https://indstudio05-hub.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="In-D Studio: small, calm games for Android">
+<meta property="og:description" content="In-D Studio makes small, calm games for Android: Gleam Sort, Lampington and Skyline Heirs. Join a closed test and play early.">
+<meta property="og:image" content="https://indstudio05-hub.github.io/assets/lampington/og.jpg">
+<meta property="og:url" content="https://indstudio05-hub.github.io/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/home.css">
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/puzzle.js"></script>
+<script type="module" src="/assets/js/scrub.js"></script>
 </head>
-<body>
+<body class="home">
+<header class="site-head" data-world="night"><a class="brand" href="/">In-D Studio</a><nav aria-label="Main"><a href="/gleam-sort/">Gleam Sort</a><a href="/lampington/">Lampington</a><a href="/skyline-heirs/">Skyline Heirs</a></nav></header>
 <main>
-<h1>In-D Studio</h1>
-<p>Small, relaxing puzzle games for Android.</p>
-<div class="game">
-  <img src="gleam-sort-icon.png" alt="Gleam Sort icon">
-  <div><b>Gleam Sort</b><br><a href="privacy.html">Privacy policy</a></div>
+<div class="stage" data-world="night">
+<div class="pitch">
+<h1>In-D Studio makes small, calm games for Android, each one a little world of its own.</h1>
+<p>Coming to Google Play. Want to play early? <a href="#play-early">Join a test</a>.</p>
 </div>
-<p style="margin-top:40px">Contact: <a href="mailto:indstudio05@gmail.com">indstudio05@gmail.com</a></p>
+<div class="puzzle">
+<div class="board" style="--n:5" role="group" aria-label="Gleam Sort puzzle"><button class="tube" type="button" disabled style="--t:0" aria-label="Tube 1, top to bottom: red, cyan, yellow, yellow"><span class="lid"></span></button><button class="tube" type="button" disabled style="--t:1" aria-label="Tube 2, top to bottom: yellow, yellow, cyan, cyan"><span class="lid"></span></button><button class="tube" type="button" disabled style="--t:2" aria-label="Tube 3, top to bottom: red, cyan, red, red"><span class="lid"></span></button><button class="tube" type="button" disabled style="--t:3" aria-label="Tube 4, empty"><span class="lid"></span></button><button class="tube" type="button" disabled style="--t:4" aria-label="Tube 5, empty"><span class="lid"></span></button><i class="ball" aria-hidden="true" style="--t:0;--k:0;--c:#ffe14d"></i><i class="ball" aria-hidden="true" style="--t:0;--k:1;--c:#ffe14d"></i><i class="ball" aria-hidden="true" style="--t:0;--k:2;--c:#27d3e0"></i><i class="ball" aria-hidden="true" style="--t:0;--k:3;--c:#e63946"></i><i class="ball" aria-hidden="true" style="--t:1;--k:0;--c:#27d3e0"></i><i class="ball" aria-hidden="true" style="--t:1;--k:1;--c:#27d3e0"></i><i class="ball" aria-hidden="true" style="--t:1;--k:2;--c:#ffe14d"></i><i class="ball" aria-hidden="true" style="--t:1;--k:3;--c:#ffe14d"></i><i class="ball" aria-hidden="true" style="--t:2;--k:0;--c:#e63946"></i><i class="ball" aria-hidden="true" style="--t:2;--k:1;--c:#e63946"></i><i class="ball" aria-hidden="true" style="--t:2;--k:2;--c:#27d3e0"></i><i class="ball" aria-hidden="true" style="--t:2;--k:3;--c:#e63946"></i></div>
+<div class="under">
+<p class="line">Tap a tube, then another, one colour to each.</p>
+<p class="html-only">A Gleam Sort board: tap, lift and drop until each colour has its own tube.</p>
+<button class="restart" type="button" hidden>Start again</button>
+<div class="win" hidden><strong>Sorted.</strong><button class="button" type="button">Another board</button></div>
+</div>
+<p class="sr" role="status"></p>
+</div>
+</div>
+
+<section class="gleam wrap" data-world="night" aria-labelledby="gleam-title">
+<div>
+<h2 id="gleam-title">Gleam Sort</h2>
+<p>There are 500 levels, every one checked to be solvable, and no timer. In mystery levels, hidden balls reveal themselves as you play.</p>
+<a class="button" href="/gleam-sort/">See Gleam Sort</a>
+</div>
+<div class="fan">
+<img src="/assets/gleam-sort/phone-2.webp" width="540" height="960" alt="Level 33: thirteen tubes of balls on a plum background with falling petals" loading="lazy">
+<img class="vt-gleam" src="/assets/gleam-sort/phone-1.webp" width="540" height="960" alt="Level 14: eight glass tubes of coloured balls on a deep blue, bubbly background" loading="lazy">
+<img src="/assets/gleam-sort/phone-3.webp" width="540" height="960" alt="Level 42, a mystery level: most balls are hidden behind question marks, on a dark green background" loading="lazy">
+</div>
+</section>
+
+<section class="lamp night" data-world="paper" data-scrub="dusk" aria-labelledby="lampington-title">
+<div class="pin">
+<div class="words">
+<h2 id="lampington-title">Lampington</h2>
+<p>Place one lamp in every row, column and colour, with no two touching. Each puzzle you solve earns light for a miniature city.</p>
+<a class="button" href="/lampington/">See Lampington</a>
+</div>
+<div class="stack vt-lampington">
+<img class="frame" src="/assets/art/lampington-day.webp" width="1600" height="1560" alt="A toy-like model of a harbour town by day: a red and white lighthouse, market stalls, tall houses, a Ferris wheel, a clock tower and small boats." loading="lazy">
+<img class="frame" src="/assets/art/lampington-night.webp" width="1600" height="1560" alt="The same model town at night, every window lit, with the lighthouse shining and lamps along the quay." loading="lazy">
+</div>
+</div>
+</section>
+
+<section class="skyline" data-world="sky" data-scrub="grow" aria-labelledby="skyline-title">
+<div class="pin">
+<div class="words">
+<h2 id="skyline-title">Skyline Heirs</h2>
+<p>Open your first shop and watch your headquarters grow from a quiet street into a skyline. Then hand it all to your heir.</p>
+<a class="button" href="/skyline-heirs/">See Skyline Heirs</a>
+</div>
+<div class="city-view vt-skyline"><div class="stack">
+<img class="frame" src="/assets/art/skyline-1.webp" width="1920" height="1080" alt="" loading="lazy"><img class="frame" src="/assets/art/skyline-2.webp" width="1920" height="1080" alt="" loading="lazy"><img class="frame" src="/assets/art/skyline-3.webp" width="1920" height="1080" alt="" loading="lazy"><img class="frame" src="/assets/art/skyline-4.webp" width="1920" height="1080" alt="" loading="lazy"><img class="frame" src="/assets/art/skyline-5.webp" width="1920" height="1080" alt="A quiet street by the sea that grows into a low-poly waterfront city: a tall green-topped tower with a gold spire among office blocks, with yachts, a cargo ship, a crane and a seaplane." loading="lazy">
+</div></div>
+</div>
+</section>
+
+<section class="early" id="play-early" data-world="cream" aria-labelledby="early-title">
+<div class="intro">
+<h2 id="early-title">Want to play early?</h2>
+<p>All three games are in closed testing. They are free to play and supported by ads. Pick one to see the three steps.</p>
+</div>
+<ul class="doors">
+<li><a href="/gleam-sort/#play" style="--door:#2a1d5c;--door-ink:#fff"><img src="/assets/gleam-sort/icon.webp" width="256" height="256" alt="" loading="lazy"><strong>Gleam Sort</strong><span aria-hidden="true">→</span></a></li>
+<li><a href="/lampington/#play" style="--door:#222539;--door-ink:#fff"><img src="/assets/lampington/icon.webp" width="256" height="256" alt="" loading="lazy"><strong>Lampington</strong><span aria-hidden="true">→</span></a></li>
+<li><a href="/skyline-heirs/#play" style="--door:#0b6346;--door-ink:#fff"><img src="/assets/skyline-heirs/icon.webp" width="256" height="256" alt="" loading="lazy"><strong>Skyline Heirs</strong><span aria-hidden="true">→</span></a></li>
+</ul>
+</section>
 </main>
+<footer class="site-foot"><p>In-D Studio makes small, calm games for Android.</p><p><a href="mailto:indstudio05@gmail.com">indstudio05@gmail.com</a> <a href="/privacy.html">Privacy policy</a></p></footer>
 </body>
 </html>
